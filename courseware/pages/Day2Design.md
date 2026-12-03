@@ -980,6 +980,8 @@ class: text-sm
 
 
 ---
+class: text-xs
+---
 
 
 # AI Agent 案例说明（续）
@@ -989,7 +991,18 @@ class: text-sm
 - **RAG**（`core/rag.py`）：pgvector 稠密检索 + 关键词稀疏检索 → RRF 融合 → 轻量重排（命中候选方加分、原文条文优先）。语料：398 条《伤寒论》原文、112 方档案与逐条方证、方族比较、方后注加减、林亿校注、鉴别要点，以及 `corpus/` 下的历代古籍（柯琴《伤寒来苏集》《伤寒论翼》、尤怡《伤寒贯珠集》、徐灵胎《伤寒论类方》、《金匮要略》、《金匮方歌括》、《汤头歌诀》、《神农本草经》）。
 - **知识图谱**（`core/kg.py`，表 `kg_nodes/kg_edges`）：节点 Formula/Herb/Feature/Channel/Pathogenesis/Treatment/Family/Modification，关系 `COMPOSED_OF` `TREATS` `IN_CHANNEL` `DERIVED_FROM` `CONTRASTS_WITH` `HAS_MODIFICATION` `CONTRAINDICATED_FOR` 等。用于：方族来历（如"桂枝加葛根汤由桂枝汤加葛根"）、变方、两方鉴别、症状→方剂的反向召回、前端子图可视化。
 - **记忆**：保证多轮追问时不丢病例；长期记忆用向量按语义召回历史咨询。
+<div class="text-sm">
 
+| 层 | 存什么 | 课堂最小实现 | 验收问法 |
+|---|---|---|---|
+| 工作记忆 | 当前会话的槽位：已确认信息、焦点实体 | 一个会话状态字典 | 第二轮用“它”“这个”指代，能接上 |
+| 逐轮记录 | 每轮问答原文（脱敏后） | 追加写入一张表或文件 | 能回看上一轮问了什么 |
+| 长期记忆 | 跨会话的摘要与用户画像，带向量 | 摘要入库，按语义召回；带重要性评分和作用域 | 新开会话，能想起上次关注的对象 |
+
+</div>
+<div>
+对应 TCMRxAgent 的 `mem_session`、`mem_turns`、`mem_long`
+</div>
 ---
 layout: two-cols
 class: text-sm
